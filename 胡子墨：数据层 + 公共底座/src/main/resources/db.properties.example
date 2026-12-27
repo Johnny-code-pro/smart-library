@@ -1,0 +1,18 @@
+# ================= 数据源配置模板 =================
+# 用法：复制本文件为同目录下的 db.properties，并按本机 MySQL 设置修改用户名和密码
+# db.properties 已被 .gitignore 排除，不会提交，也不会和其他成员冲突
+#
+jdbc.driver=com.mysql.cj.jdbc.Driver
+jdbc.url=jdbc:mysql://localhost:3306/smart_library?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+jdbc.username=root
+jdbc.password=your_password
+
+# 联调连接其他成员或共享 MySQL 时，只在自己的 db.properties 中修改 url、username、password。
+
+# ============ 连接池（DBUtil 手写实现）============
+# 池容量上限：同时最多多少条数据库连接
+pool.max-size=20
+# 启动预热连接数：应用启动时先建好几条，首个请求不用等建连
+pool.min-idle=3
+# 取连接最长等待（毫秒）：池满时请求最多等这么久，超时返回“系统繁忙”
+pool.max-wait-ms=5000

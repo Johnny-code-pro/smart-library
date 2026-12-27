@@ -1,0 +1,161 @@
+/* 成员C：借阅模块共用样式（按《成员上手手册》放在 web/static/css/） */
+:root {
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --brand: #2563eb;
+    --ok: #15803d;
+    --warn: #b45309;
+    --err: #b91c1c;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 28px 20px 60px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px/1.6 "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 6px; }
+h2 { font-size: 17px; margin: 28px 0 12px; padding-left: 10px; border-left: 4px solid var(--brand); }
+.sub { color: var(--muted); margin: 0 0 22px; }
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    margin-bottom: 18px;
+}
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+th { background: #f0f4fa; font-weight: 600; color: #374151; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+.empty { color: var(--muted); padding: 24px; text-align: center; }
+.tag { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: 12px; }
+.t-out   { background: #dbeafe; color: #1d4ed8; }
+.t-done  { background: #f1f5f9; color: #64748b; }
+.t-late  { background: #fee2e2; color: var(--err); }
+.t-wait  { background: #fef3c7; color: var(--warn); }
+.t-ready { background: #dcfce7; color: var(--ok); }
+.t-off   { background: #f1f5f9; color: #94a3b8; }
+button, .btn {
+    display: inline-block; padding: 6px 14px; margin: 2px 4px 2px 0;
+    border: 1px solid var(--brand); border-radius: 6px;
+    background: var(--brand); color: #fff; font-size: 13px; cursor: pointer;
+    text-decoration: none;
+}
+button.ghost { background: #fff; color: var(--brand); }
+button.danger { background: #fff; color: var(--err); border-color: #fca5a5; }
+button:hover { opacity: .88; }
+form.inline { display: inline; }
+input[type=text], input[type=number] {
+    padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px;
+    font-size: 14px; min-width: 140px;
+}
+label { margin-right: 8px; }
+.notice {
+    padding: 14px 18px; border-radius: 8px; margin-bottom: 18px;
+    border: 1px solid var(--line); background: #fff;
+}
+.notice.ok  { border-color: #86efac; background: #f0fdf4; color: var(--ok); }
+.notice.bad { border-color: #fca5a5; background: #fef2f2; color: var(--err); }
+.hint { color: var(--muted); font-size: 13px; }
+.links a { color: var(--brand); margin-right: 16px; text-decoration: none; }
+code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+
+
+/* ===== 借阅模块公共导航（与读者端顶栏统一） ===== */
+.libnav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    margin: -28px -20px 22px;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+.libnav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+.libnav .brand {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.libnav .brand span { color: #93c5fd; font-weight: 400; }
+.libnav nav {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+    flex-wrap: wrap;
+}
+.libnav nav a {
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: #cbd5e1;
+    font-size: 13px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.libnav nav a:hover { background: #1e3a8a; color: #ffffff; }
+.libnav .who {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #cbd5e1;
+    white-space: nowrap;
+}
+.libnav .who a { color: #93c5fd; text-decoration: none; }
+.libnav .who a:hover { text-decoration: underline; }
+
+/* 用户名左侧的圆形头像：与读者端顶栏保持一致，点击进入个人资料 */
+.libnav .who-avatar {
+    display: inline-flex;
+    line-height: 0;
+    padding: 0;
+}
+.libnav .who-avatar img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #1e293b;
+    border: 2px solid rgba(255, 255, 255, .55);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .28);
+}
+.libnav .who-avatar:hover { text-decoration: none; }
+.libnav .who-avatar:hover img { border-color: #93c5fd; }
+
+/* 返回主页按钮（主次分明，避免借完书找不到出口） */
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.links a {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ink);
+    background: #fff;
+    font-size: 13px;
+    text-decoration: none;
+}
+.links a:hover { border-color: var(--brand); color: var(--brand); }
+.links a.primary {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+    font-weight: 600;
+}
+.links a.primary:hover { background: #1d4ed8; color: #fff; }

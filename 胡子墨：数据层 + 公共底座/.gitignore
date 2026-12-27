@@ -1,0 +1,13 @@
+build_check/
+target/
+out/
+.idea/
+*.iml
+.tmp-test/
+build/
+
+# 本机数据源配置，不进版本库，避免密码差异冲突
+src/main/resources/db.properties
+
+# 邮件账号密码，不进版本库
+src/main/resources/mail.properties

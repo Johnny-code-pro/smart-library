@@ -1,0 +1,15 @@
+# 真实邮箱验证码 SMTP 配置模板
+# 复制为 mail.properties 并填入完整发件邮箱与 SMTP 授权码。
+# 未配置/配置不完整时，系统会拒绝发验证码；没有演示码或绕过路径。
+#
+# 重要：本文件必须以 UTF-8 编码保存（含中文 mail.fromName 时尤其重要）。
+#       Java 的 Properties.load(InputStream) 默认按 ISO-8859-1 解析，
+#       代码已改用 InputStreamReader(UTF-8) 读取，但仍建议文件保持 UTF-8 无 BOM。
+
+mail.smtp.host=smtp.qq.com
+mail.smtp.port=465
+mail.smtp.ssl=true
+mail.username=填写完整发件邮箱@qq.com
+mail.password=填写QQ邮箱SMTP授权码
+mail.from=填写完整发件邮箱@qq.com
+mail.fromName=智慧图书借阅系统

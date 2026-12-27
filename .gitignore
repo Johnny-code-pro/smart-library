@@ -1,0 +1,35 @@
+# IDE
+.idea/
+*.iml
+out/
+target/
+build/
+
+# 构建与打包产物
+*.class
+*.war
+dist/
+
+# 自测临时输出
+.selftest/out/
+
+# 系统文件
+Thumbs.db
+.DS_Store
+
+# 本机数据库、邮箱与智能体密钥配置（含凭据），禁止提交
+db.properties
+mail.properties
+agent.properties
+
+# 本地依赖副本（IDEA 工程配置用，源 jar 在 数据层/lib）
+/lib/
+
+# Python 缓存
+deploy/__pycache__/
+__pycache__/
+*.pyc
+
+# 排除离线文档原件
+*.docx
+*.pdf
